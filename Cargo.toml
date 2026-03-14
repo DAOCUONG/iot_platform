@@ -1,0 +1,48 @@
+[package]
+name = "iot_platform"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# MQTT client - using paho-mqtt for async support
+# For now, using a placeholder - full MQTT integration would use
+# a crate like paho-mqtt or tokio-mqtt
+# paho-mqtt = "0.5"
+
+# Database for WAL
+rusqlite = { version = "0.31", features = ["bundled"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# UUID generation
+uuid = { version = "1.7", features = ["v4", "serde"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+# Error handling
+thiserror = "1.0"
+
+# Configuration
+config = "0.14"
+
+# HTTP server for API
+axum = "0.7"
+
+# Cryptography for API key hashing
+sha2 = "0.10"
+
+# Base64 encoding for JWT
+base64 = "0.21"
+
+[dev-dependencies]
+tokio-test = "0.4"
